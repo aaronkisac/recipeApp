@@ -10,8 +10,10 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "format": "prettier --write .",
+    "check": "npx tsc --noEmit && eslint . && echo '✅ All checks passed'",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "prepare": "husky"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.95.2",
@@ -47,6 +49,7 @@
     "eslint-config-next": "16.2.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-storybook": "^10.3.3",
+    "husky": "^9.1.7",
     "jest": "^30.3.0",
     "jest-environment-jsdom": "^30.3.0",
     "prettier": "^3.8.1",
