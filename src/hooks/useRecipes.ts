@@ -22,8 +22,11 @@ async function createRecipe(
 }
 
 async function deleteRecipe(id: string): Promise<void> {
-  const res = await fetch(`/api/recipes/${id}`, { method: "DELETE" });
-  if (!res.ok) throw new Error("Failed to delete recipe");
+  const [res] = await Promise.all([
+    fetch(`/api/recipes/${id}`, { method: "DELETE" }),
+    new Promise((r) => setTimeout(r, 1000)),
+  ]);
+  if (!(res as Response).ok) throw new Error("Failed to delete recipe");
 }
 
 export function useRecipes() {
@@ -56,19 +59,6 @@ export function useDeleteRecipe() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteRecipe,
-    onMutate: async (id) => {
-      await queryClient.cancelQueries({ queryKey: QUERY_KEY });
-      const previous = queryClient.getQueryData<Recipe[]>(QUERY_KEY);
-      queryClient.setQueryData<Recipe[]>(QUERY_KEY, (old = []) =>
-        old.filter((r) => r.id !== id)
-      );
-      return { previous };
-    },
-    onError: (_err, _vars, context) => {
-      if (context?.previous) {
-        queryClient.setQueryData(QUERY_KEY, context.previous);
-      }
-    },
     onSettled: () => queryClient.invalidateQueries({ queryKey: QUERY_KEY }),
   });
 }

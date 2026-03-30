@@ -19,7 +19,7 @@ export default function RecipesPage() {
     setDeleteError(null);
     deleteRecipe.mutate(id, {
       onError: () =>
-        setDeleteError("Delete failed — recipe restored. Please try again."),
+        setDeleteError("Delete failed. Please try again."),
     });
   }
 

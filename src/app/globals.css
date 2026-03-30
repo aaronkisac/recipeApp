@@ -9,7 +9,6 @@
   /* shadcn semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -215,17 +214,15 @@
     @apply bg-secondary text-foreground;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
   }
 }
 
 /* ─── Category badge utilities ────────────────────────────── */
-@layer utilities {
-  .badge-brand   { background-color: var(--badge-brand-bg);   color: var(--badge-brand-fg); }
-  .badge-baking  { background-color: var(--badge-baking-bg);  color: var(--badge-baking-fg); }
-  .badge-dairy   { background-color: var(--badge-dairy-bg);   color: var(--badge-dairy-fg); }
-  .badge-meat    { background-color: var(--badge-meat-bg);    color: var(--badge-meat-fg); }
-  .badge-produce { background-color: var(--badge-produce-bg); color: var(--badge-produce-fg); }
-  .badge-pantry  { background-color: var(--badge-pantry-bg);  color: var(--badge-pantry-fg); }
-  .badge-spice   { background-color: var(--badge-spice-bg);   color: var(--badge-spice-fg); }
-}
+@utility badge-brand   { background-color: var(--badge-brand-bg);   color: var(--badge-brand-fg); }
+@utility badge-baking  { background-color: var(--badge-baking-bg);  color: var(--badge-baking-fg); }
+@utility badge-dairy   { background-color: var(--badge-dairy-bg);   color: var(--badge-dairy-fg); }
+@utility badge-meat    { background-color: var(--badge-meat-bg);    color: var(--badge-meat-fg); }
+@utility badge-produce { background-color: var(--badge-produce-bg); color: var(--badge-produce-fg); }
+@utility badge-pantry  { background-color: var(--badge-pantry-bg);  color: var(--badge-pantry-fg); }
+@utility badge-spice   { background-color: var(--badge-spice-bg);   color: var(--badge-spice-fg); }

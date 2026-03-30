@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { cn } from "@/lib/utils";
 import type { Recipe, Ingredient, IngredientCategory } from "@/lib/types";
 
 interface Props {
@@ -100,19 +101,21 @@ export function RecipesTable({ recipes, ingredients, onDelete, error }: Props) {
                     className="border-t border-border odd:bg-background even:bg-card"
                   >
                     <td
-                      className="px-4 py-3 text-foreground"
+                      className={cn("px-4 py-3", isDeleting ? "text-muted-foreground" : "text-foreground")}
                       style={{ fontSize: "var(--text-label)" }}
                     >
                       {recipe.name}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        {recipe.ingredients.map(({ ingredientId }) => {
-                          const ing = ingredientMap.get(ingredientId);
-                          if (!ing) return null;
-                          return <IngredientBadge key={ingredientId} ingredient={ing} />;
-                        })}
-                      </div>
+                      {!isDeleting && (
+                        <div className="flex flex-wrap gap-1">
+                          {recipe.ingredients.map(({ ingredientId }) => {
+                            const ing = ingredientMap.get(ingredientId);
+                            if (!ing) return null;
+                            return <IngredientBadge key={ingredientId} ingredient={ing} />;
+                          })}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-right">
                       {isDeleting ? (
