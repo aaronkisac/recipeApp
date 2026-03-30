@@ -92,12 +92,12 @@ export function RecipesTable({ recipes, ingredients, onDelete, error }: Props) {
               </tr>
             </thead>
             <tbody>
-              {recipes.map((recipe, idx) => {
+              {recipes.map((recipe) => {
                 const isDeleting = deletingIds.has(recipe.id);
                 return (
                   <tr
                     key={recipe.id}
-                    className={idx % 2 === 1 ? "bg-card/40" : "bg-background"}
+                    className="bg-background border-t border-border"
                   >
                     <td
                       className="px-4 py-3 text-foreground"
