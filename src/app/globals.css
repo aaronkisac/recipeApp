@@ -9,7 +9,7 @@
   /* shadcn semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -130,18 +130,18 @@
   /* Figma badges — Light */
   --badge-brand-bg: #EEEDFE;
   --badge-brand-fg: #5344B7;
-  --badge-baking-bg: #E1F5EE;
-  --badge-baking-fg: #0D2E1E;
-  --badge-dairy-bg: #E6F1F8;
-  --badge-dairy-fg: #0D1E35;
-  --badge-meat-bg: #FAECE7;
-  --badge-meat-fg: #2D1515;
-  --badge-produce-bg: #E1F5EE;
-  --badge-produce-fg: #0D2E1E;
-  --badge-pantry-bg: #FEF9EC;
-  --badge-pantry-fg: #3D2E00;
-  --badge-spice-bg: #FFF1E6;
-  --badge-spice-fg: #4D1F00;
+  --badge-baking-bg: #EDE9FE;   /* lavender — flour/sugar/baking */
+  --badge-baking-fg: #4C1D95;
+  --badge-dairy-bg: #DBEAFE;    /* sky blue — milk/butter/eggs */
+  --badge-dairy-fg: #1E40AF;
+  --badge-meat-bg: #FEE2E2;     /* rose — chicken/beef */
+  --badge-meat-fg: #991B1B;
+  --badge-produce-bg: #D1FAE5;  /* emerald — vegetables/fruits */
+  --badge-produce-fg: #065F46;
+  --badge-pantry-bg: #FEF3C7;   /* amber — oils/pasta/canned */
+  --badge-pantry-fg: #92400E;
+  --badge-spice-bg: #FFEDD5;    /* orange — spices/herbs */
+  --badge-spice-fg: #9A3412;
 }
 
 /* ─── Dark mode (D values from Figma) ────────────────────── */
@@ -192,17 +192,17 @@
   /* Figma badges — Dark */
   --badge-brand-bg: #2D2960;
   --badge-brand-fg: #C4C0F3;
-  --badge-baking-bg: #0D2E1E;
-  --badge-baking-fg: #A7F3D0;
-  --badge-dairy-bg: #0D1E35;
+  --badge-baking-bg: #2E1065;   /* deep lavender */
+  --badge-baking-fg: #DDD6FE;
+  --badge-dairy-bg: #1E3A5F;    /* deep blue */
   --badge-dairy-fg: #BAE6FD;
-  --badge-meat-bg: #2D1515;
+  --badge-meat-bg: #7F1D1D;     /* deep red */
   --badge-meat-fg: #FECACA;
-  --badge-produce-bg: #0D2E1E;
+  --badge-produce-bg: #064E3B;  /* deep green */
   --badge-produce-fg: #A7F3D0;
-  --badge-pantry-bg: #2D2300;
+  --badge-pantry-bg: #78350F;   /* deep amber */
   --badge-pantry-fg: #FDE68A;
-  --badge-spice-bg: #2D1500;
+  --badge-spice-bg: #7C2D12;    /* deep orange */
   --badge-spice-fg: #FED7AA;
 }
 
@@ -212,7 +212,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-secondary text-foreground;
   }
   html {
     @apply font-sans;

@@ -84,7 +84,7 @@ export function RecipesTable({ recipes, ingredients, onDelete, error }: Props) {
                   Ingredients
                 </th>
                 <th
-                  className="px-4 py-2.5 text-right font-medium uppercase tracking-wide text-muted-foreground"
+                  className="px-4 py-2.5 text-left font-medium uppercase tracking-wide text-muted-foreground"
                   style={{ fontSize: "var(--text-caption)", width: "6rem" }}
                 >
                   Action
@@ -97,7 +97,7 @@ export function RecipesTable({ recipes, ingredients, onDelete, error }: Props) {
                 return (
                   <tr
                     key={recipe.id}
-                    className="bg-background border-t border-border"
+                    className="border-t border-border odd:bg-background even:bg-card"
                   >
                     <td
                       className="px-4 py-3 text-foreground"
@@ -125,7 +125,7 @@ export function RecipesTable({ recipes, ingredients, onDelete, error }: Props) {
                       ) : (
                         <button
                           onClick={() => handleDelete(recipe.id)}
-                          className="font-medium text-destructive hover:opacity-70 transition-opacity"
+                          className="cursor-pointer rounded border border-destructive bg-background px-3 py-1 font-medium text-destructive transition-colors hover:bg-destructive/10"
                           style={{ fontSize: "var(--text-label)" }}
                         >
                           Delete

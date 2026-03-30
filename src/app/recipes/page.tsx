@@ -32,7 +32,7 @@ export default function RecipesPage() {
         >
           Recipes
         </h1>
-        <Button asChild>
+        <Button asChild className="h-11 px-5">
           <Link href="/recipes/new">+ New recipe</Link>
         </Button>
       </div>
