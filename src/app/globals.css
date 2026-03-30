@@ -4,7 +4,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─── Figma token → Tailwind utility mapping ──────────────── */
 @theme inline {
+  /* shadcn semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -39,84 +41,172 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Figma border radius */
+  --radius-sm: 0.25rem;   /* 4px  — inputs */
+  --radius-md: 0.5rem;    /* 8px  — buttons */
+  --radius-lg: 0.75rem;   /* 12px — cards */
+  --radius-xl: 9999px;    /* full — badges/tags */
+
+  /* Figma brand tokens */
+  --color-brand: var(--brand-primary);
+  --color-brand-light: var(--brand-light);
+  --color-brand-mid: var(--brand-mid);
+  --color-brand-text: var(--brand-text);
+  --color-brand-on: var(--brand-on);
+
+  /* Figma badge tokens */
+  --color-badge-brand-bg: var(--badge-brand-bg);
+  --color-badge-brand-fg: var(--badge-brand-fg);
+  --color-badge-baking-bg: var(--badge-baking-bg);
+  --color-badge-baking-fg: var(--badge-baking-fg);
+  --color-badge-dairy-bg: var(--badge-dairy-bg);
+  --color-badge-dairy-fg: var(--badge-dairy-fg);
+  --color-badge-meat-bg: var(--badge-meat-bg);
+  --color-badge-meat-fg: var(--badge-meat-fg);
+  --color-badge-produce-bg: var(--badge-produce-bg);
+  --color-badge-produce-fg: var(--badge-produce-fg);
+  --color-badge-pantry-bg: var(--badge-pantry-bg);
+  --color-badge-pantry-fg: var(--badge-pantry-fg);
+  --color-badge-spice-bg: var(--badge-spice-bg);
+  --color-badge-spice-fg: var(--badge-spice-fg);
+
+  /* Figma text scale */
+  --text-display: 1.375rem; /* 22px */
+  --text-title: 1.125rem;   /* 18px */
+  --text-body: 1rem;        /* 16px */
+  --text-label: 0.8125rem;  /* 13px */
+  --text-small: 0.75rem;    /* 12px */
+  --text-caption: 0.6875rem; /* 11px */
 }
 
+/* ─── Light mode (L values from Figma) ───────────────────── */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* shadcn semantic — mapped to Figma Background / Text / Border */
+  --background: #FFFFFF;          /* background/primary */
+  --foreground: #1A1A1A;          /* text/primary */
+  --card: #F5F5F3;                /* background/secondary */
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #5344B7;             /* brand/primary */
+  --primary-foreground: #EEEDFE;  /* text/on-brand */
+  --secondary: #E8E8E8;           /* background/tertiary */
+  --secondary-foreground: #1A1A1A;
+  --muted: #F5F5F3;               /* background/secondary */
+  --muted-foreground: #6B6B6B;    /* text/secondary */
+  --accent: #EEEDFE;              /* brand/light */
+  --accent-foreground: #5344B7;   /* brand/primary */
+  --destructive: #791F1F;         /* text/danger */
+  --border: #E5E5E3;              /* border/default */
+  --input: #E5E5E3;
+  --ring: #AFA9EC;                /* brand/mid */
+  --radius: 0.5rem;
+
+  /* sidebar */
+  --sidebar: #F5F5F3;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #5344B7;
+  --sidebar-primary-foreground: #EEEDFE;
+  --sidebar-accent: #EEEDFE;
+  --sidebar-accent-foreground: #5344B7;
+  --sidebar-border: #E5E5E3;
+  --sidebar-ring: #AFA9EC;
+
+  /* charts (keeping neutral scale) */
+  --chart-1: #5344B7;
+  --chart-2: #AFA9EC;
+  --chart-3: #EEEDFE;
+  --chart-4: #CACAC7;
+  --chart-5: #A3A3A3;
+
+  /* Figma brand */
+  --brand-primary: #5344B7;
+  --brand-light: #EEEDFE;
+  --brand-mid: #AFA9EC;
+  --brand-text: #3C3488;
+  --brand-on: #EEEDFE;
+
+  /* Figma badges — Light */
+  --badge-brand-bg: #EEEDFE;
+  --badge-brand-fg: #5344B7;
+  --badge-baking-bg: #E1F5EE;
+  --badge-baking-fg: #0D2E1E;
+  --badge-dairy-bg: #E6F1F8;
+  --badge-dairy-fg: #0D1E35;
+  --badge-meat-bg: #FAECE7;
+  --badge-meat-fg: #2D1515;
+  --badge-produce-bg: #E1F5EE;
+  --badge-produce-fg: #0D2E1E;
+  --badge-pantry-bg: #FEF9EC;
+  --badge-pantry-fg: #3D2E00;
+  --badge-spice-bg: #FFF1E6;
+  --badge-spice-fg: #4D1F00;
 }
 
+/* ─── Dark mode (D values from Figma) ────────────────────── */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #1C1C1E;          /* background/primary */
+  --foreground: #F0F0EE;          /* text/primary */
+  --card: #2C2C2E;                /* background/secondary */
+  --card-foreground: #F0F0EE;
+  --popover: #2C2C2E;
+  --popover-foreground: #F0F0EE;
+  --primary: #7B72D4;             /* brand/primary */
+  --primary-foreground: #EEEDFE;  /* text/on-brand */
+  --secondary: #3A3A3C;           /* background/tertiary */
+  --secondary-foreground: #F0F0EE;
+  --muted: #2C2C2E;
+  --muted-foreground: #9B9B9B;    /* text/secondary */
+  --accent: #2D2960;              /* brand/light */
+  --accent-foreground: #EEEDFE;
+  --destructive: #F87171;         /* text/danger */
+  --border: #38383A;              /* border/default */
+  --input: #38383A;
+  --ring: #5A54A0;                /* brand/mid */
+
+  /* sidebar */
+  --sidebar: #2C2C2E;
+  --sidebar-foreground: #F0F0EE;
+  --sidebar-primary: #7B72D4;
+  --sidebar-primary-foreground: #EEEDFE;
+  --sidebar-accent: #2D2960;
+  --sidebar-accent-foreground: #EEEDFE;
+  --sidebar-border: #38383A;
+  --sidebar-ring: #5A54A0;
+
+  /* charts */
+  --chart-1: #7B72D4;
+  --chart-2: #5A54A0;
+  --chart-3: #2D2960;
+  --chart-4: #4B4B4A;
+  --chart-5: #5A5A5A;
+
+  /* Figma brand */
+  --brand-primary: #7B72D4;
+  --brand-light: #2D2960;
+  --brand-mid: #5A54A0;
+  --brand-text: #C4C0F3;
+  --brand-on: #EEEDFE;
+
+  /* Figma badges — Dark */
+  --badge-brand-bg: #2D2960;
+  --badge-brand-fg: #C4C0F3;
+  --badge-baking-bg: #0D2E1E;
+  --badge-baking-fg: #A7F3D0;
+  --badge-dairy-bg: #0D1E35;
+  --badge-dairy-fg: #BAE6FD;
+  --badge-meat-bg: #2D1515;
+  --badge-meat-fg: #FECACA;
+  --badge-produce-bg: #0D2E1E;
+  --badge-produce-fg: #A7F3D0;
+  --badge-pantry-bg: #2D2300;
+  --badge-pantry-fg: #FDE68A;
+  --badge-spice-bg: #2D1500;
+  --badge-spice-fg: #FED7AA;
 }
 
+/* ─── Base styles ─────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -127,4 +217,15 @@
   html {
     @apply font-sans;
   }
+}
+
+/* ─── Category badge utilities ────────────────────────────── */
+@layer utilities {
+  .badge-brand   { background-color: var(--badge-brand-bg);   color: var(--badge-brand-fg); }
+  .badge-baking  { background-color: var(--badge-baking-bg);  color: var(--badge-baking-fg); }
+  .badge-dairy   { background-color: var(--badge-dairy-bg);   color: var(--badge-dairy-fg); }
+  .badge-meat    { background-color: var(--badge-meat-bg);    color: var(--badge-meat-fg); }
+  .badge-produce { background-color: var(--badge-produce-bg); color: var(--badge-produce-fg); }
+  .badge-pantry  { background-color: var(--badge-pantry-bg);  color: var(--badge-pantry-fg); }
+  .badge-spice   { background-color: var(--badge-spice-bg);   color: var(--badge-spice-fg); }
 }

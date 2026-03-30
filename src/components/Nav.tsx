@@ -13,20 +13,27 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <nav className="border-b bg-background">
+    <nav className="border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4">
-        <span className="font-semibold tracking-tight">RecipeApp</span>
+        <span
+          className="font-bold tracking-tight text-brand"
+          style={{ fontSize: "var(--text-title)" }}
+        >
+          RecipeApp
+        </span>
         <div className="flex gap-1">
           {links.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground",
+                "rounded-md px-3 py-1.5 font-medium transition-colors",
+                "hover:bg-accent hover:text-accent-foreground",
                 pathname.startsWith(href)
                   ? "bg-accent text-accent-foreground"
                   : "text-muted-foreground"
               )}
+              style={{ fontSize: "var(--text-label)" }}
             >
               {label}
             </Link>

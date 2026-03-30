@@ -16,14 +16,22 @@ export default function RecipesPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Recipes</h1>
+        <h1
+          className="font-bold text-foreground"
+          style={{ fontSize: "var(--text-display)" }}
+        >
+          Recipes
+        </h1>
         <Button asChild>
           <Link href="/recipes/new">+ New Recipe</Link>
         </Button>
       </div>
 
       {isLoading ? (
-        <div className="flex h-48 items-center justify-center text-muted-foreground">
+        <div
+          className="flex h-48 items-center justify-center text-muted-foreground"
+          style={{ fontSize: "var(--text-body)" }}
+        >
           Loading…
         </div>
       ) : (

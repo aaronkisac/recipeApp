@@ -2,7 +2,12 @@
 
 import { useCallback, useMemo, useRef } from "react";
 import { AgGridReact } from "ag-grid-react";
-import { AllCommunityModule, ModuleRegistry, type ColDef, type ICellRendererParams } from "ag-grid-community";
+import {
+  AllCommunityModule,
+  ModuleRegistry,
+  type ColDef,
+  type ICellRendererParams,
+} from "ag-grid-community";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Recipe, Ingredient } from "@/lib/types";
@@ -68,29 +73,36 @@ export function RecipesTable({ recipes, ingredients, onDelete }: Props) {
         headerName: "Ingredients",
         flex: 3,
         minWidth: 240,
-        valueGetter: ({ data }) => (data ? formatIngredients(data) : ""),
         sortable: false,
+        valueGetter: ({ data }) => (data ? formatIngredients(data) : ""),
       },
       {
         headerName: "",
         width: 56,
         sortable: false,
         cellRenderer: DeleteCellRenderer,
-        cellStyle: { display: "flex", alignItems: "center", justifyContent: "center" },
+        cellStyle: {
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        },
       },
     ],
     [formatIngredients]
   );
 
   return (
-    <div className="ag-theme-quartz w-full" style={{ height: 480 }}>
+    <div
+      className="ag-theme-quartz w-full overflow-hidden rounded-lg border border-border"
+      style={{ height: 480 }}
+    >
       <AgGridReact<Recipe>
         ref={gridRef}
         rowData={recipes}
         columnDefs={colDefs}
         context={{ onDelete }}
         rowHeight={44}
-        headerHeight={44}
+        headerHeight={40}
         suppressCellFocus
         animateRows
       />
