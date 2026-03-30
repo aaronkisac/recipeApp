@@ -16,7 +16,7 @@ export function Nav() {
     <nav className="border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4">
         <span
-          className="font-bold tracking-tight text-brand"
+          className="font-bold text-brand"
           style={{ fontSize: "var(--text-title)" }}
         >
           RecipeApp
@@ -27,11 +27,11 @@ export function Nav() {
               key={href}
               href={href}
               className={cn(
-                "rounded-md px-3 py-1.5 font-medium transition-colors",
-                "hover:bg-accent hover:text-accent-foreground",
+                "border-b-2 px-3 py-4 font-medium transition-colors",
+                "hover:text-foreground",
                 pathname.startsWith(href)
-                  ? "bg-accent text-accent-foreground"
-                  : "text-muted-foreground"
+                  ? "border-brand text-foreground"
+                  : "border-transparent text-muted-foreground"
               )}
               style={{ fontSize: "var(--text-label)" }}
             >

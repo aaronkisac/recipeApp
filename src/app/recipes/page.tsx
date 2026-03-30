@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { RecipesTable } from "@/components/RecipesTable";
@@ -7,11 +8,20 @@ import { useRecipes, useDeleteRecipe } from "@/hooks/useRecipes";
 import { useIngredients } from "@/hooks/useIngredients";
 
 export default function RecipesPage() {
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const { data: recipes = [], isLoading: recipesLoading } = useRecipes();
   const { data: ingredients = [], isLoading: ingredientsLoading } = useIngredients();
   const deleteRecipe = useDeleteRecipe();
 
   const isLoading = recipesLoading || ingredientsLoading;
+
+  function handleDelete(id: string) {
+    setDeleteError(null);
+    deleteRecipe.mutate(id, {
+      onError: () =>
+        setDeleteError("Delete failed — recipe restored. Please try again."),
+    });
+  }
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
@@ -23,7 +33,7 @@ export default function RecipesPage() {
           Recipes
         </h1>
         <Button asChild>
-          <Link href="/recipes/new">+ New Recipe</Link>
+          <Link href="/recipes/new">+ New recipe</Link>
         </Button>
       </div>
 
@@ -38,7 +48,8 @@ export default function RecipesPage() {
         <RecipesTable
           recipes={recipes}
           ingredients={ingredients}
-          onDelete={(id) => deleteRecipe.mutate(id)}
+          onDelete={handleDelete}
+          error={deleteError}
         />
       )}
     </main>

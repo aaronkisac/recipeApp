@@ -8,32 +8,34 @@ const mockIngredients: Ingredient[] = [
   { id: "i3", name: "Butter", unit: "g", category: "Dairy" },
   { id: "i4", name: "Chicken Breast", unit: "g", category: "Meat" },
   { id: "i5", name: "Olive Oil", unit: "ml", category: "Pantry" },
+  { id: "i6", name: "Tomato", unit: "pcs", category: "Produce" },
 ];
 
 const mockRecipes: Recipe[] = [
   {
     id: "r1",
-    name: "Scrambled Eggs",
+    name: "Chocolate Cake",
     ingredients: [
+      { ingredientId: "i1", quantity: 200 },
       { ingredientId: "i2", quantity: 3 },
-      { ingredientId: "i3", quantity: 20 },
+      { ingredientId: "i6", quantity: 0 },
     ],
   },
   {
     id: "r2",
-    name: "Simple Pancakes",
+    name: "Greek Salad",
     ingredients: [
-      { ingredientId: "i1", quantity: 200 },
-      { ingredientId: "i2", quantity: 2 },
-      { ingredientId: "i3", quantity: 30 },
+      { ingredientId: "i6", quantity: 2 },
+      { ingredientId: "i5", quantity: 30 },
     ],
   },
   {
     id: "r3",
-    name: "Grilled Chicken",
+    name: "Pancakes",
     ingredients: [
-      { ingredientId: "i4", quantity: 300 },
-      { ingredientId: "i5", quantity: 15 },
+      { ingredientId: "i1", quantity: 200 },
+      { ingredientId: "i2", quantity: 2 },
+      { ingredientId: "i3", quantity: 30 },
     ],
   },
 ];
@@ -46,6 +48,7 @@ const meta: Meta<typeof RecipesTable> = {
     recipes: mockRecipes,
     ingredients: mockIngredients,
     onDelete: (id) => console.log("delete", id),
+    error: null,
   },
 };
 
@@ -58,8 +61,8 @@ export const Empty: Story = {
   args: { recipes: [] },
 };
 
-export const SingleRow: Story = {
+export const WithError: Story = {
   args: {
-    recipes: [mockRecipes[0]],
+    error: "Delete failed — recipe restored. Please try again.",
   },
 };
