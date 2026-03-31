@@ -4,7 +4,7 @@ A recipe and ingredient management app built as part of the Weaver Labs Senior F
 
 ## Live Demo
 
-> _Deployment URL will be added after PR9._
+> **https://front-end-test-4hvl.vercel.app**
 
 ---
 
