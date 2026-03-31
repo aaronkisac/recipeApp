@@ -47,7 +47,7 @@ const meta: Meta<typeof RecipesTable> = {
   args: {
     recipes: mockRecipes,
     ingredients: mockIngredients,
-    onDelete: (id) => console.log("delete", id),
+    onDelete: () => {},
     error: null,
   },
 };

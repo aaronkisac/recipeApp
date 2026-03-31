@@ -10,22 +10,14 @@ import { Button } from "@/components/ui/button";
 import { useNewRecipeStore } from "@/store/newRecipeStore";
 import { useIngredients } from "@/hooks/useIngredients";
 import { useCreateRecipe } from "@/hooks/useRecipes";
-import type { Ingredient, IngredientCategory } from "@/lib/types";
+import { CATEGORY_CLASS } from "@/lib/constants";
+import type { Ingredient } from "@/lib/types";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
 });
 
 type FormValues = z.infer<typeof schema>;
-
-const CATEGORY_CLASS: Record<IngredientCategory, string> = {
-  Baking: "badge-baking",
-  Dairy: "badge-dairy",
-  Meat: "badge-meat",
-  Produce: "badge-produce",
-  Pantry: "badge-pantry",
-  Spice: "badge-spice",
-};
 
 const inputBase =
   "w-full rounded border bg-background px-3 py-2 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30";
@@ -265,6 +257,7 @@ export function NewRecipeForm({ allIngredients }: Props) {
 
       {submitError && (
         <div
+          role="alert"
           className="rounded-md px-4 py-3 text-destructive"
           style={{
             backgroundColor: "var(--badge-meat-bg)",

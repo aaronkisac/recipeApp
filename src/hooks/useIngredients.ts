@@ -26,7 +26,7 @@ async function deleteIngredient(id: string): Promise<void> {
     fetch(`/api/ingredients/${id}`, { method: "DELETE" }),
     new Promise((r) => setTimeout(r, 1000)),
   ]);
-  if (!(res as Response).ok) throw new Error("Failed to delete ingredient");
+  if (!res.ok) throw new Error("Failed to delete ingredient");
 }
 
 export function useIngredients() {

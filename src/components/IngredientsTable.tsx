@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod/v4";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { INGREDIENT_CATEGORIES } from "@/lib/constants";
+import { INGREDIENT_CATEGORIES, CATEGORY_CLASS } from "@/lib/constants";
 import type { Ingredient, IngredientCategory } from "@/lib/types";
 
 const schema = z.object({
@@ -16,15 +16,6 @@ const schema = z.object({
 });
 
 type FormValues = z.infer<typeof schema>;
-
-const CATEGORY_CLASS: Record<IngredientCategory, string> = {
-  Baking: "badge-baking",
-  Dairy: "badge-dairy",
-  Meat: "badge-meat",
-  Produce: "badge-produce",
-  Pantry: "badge-pantry",
-  Spice: "badge-spice",
-};
 
 const inputBase =
   "w-full rounded border bg-background px-3 py-2 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/30";
@@ -86,6 +77,7 @@ export function IngredientsTable({
     <div className="space-y-4">
       {error && (
         <div
+          role="alert"
           className="rounded-md px-4 py-3 text-destructive"
           style={{
             backgroundColor: "var(--badge-meat-bg)",
@@ -154,7 +146,7 @@ export function IngredientsTable({
               className="min-h-[1.125rem] text-destructive"
               style={{ fontSize: "var(--text-small)" }}
             >
-              {errors.unit ? "Required" : ""}
+              {errors.unit?.message ?? ""}
             </p>
           </div>
 

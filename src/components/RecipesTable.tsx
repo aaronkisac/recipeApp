@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import type { Recipe, Ingredient, IngredientCategory } from "@/lib/types";
+import { CATEGORY_CLASS } from "@/lib/constants";
+import type { Recipe, Ingredient } from "@/lib/types";
 
 interface Props {
   recipes: Recipe[];
@@ -10,15 +11,6 @@ interface Props {
   onDelete: (id: string) => void;
   error?: string | null;
 }
-
-const CATEGORY_CLASS: Record<IngredientCategory, string> = {
-  Baking: "badge-baking",
-  Dairy: "badge-dairy",
-  Meat: "badge-meat",
-  Produce: "badge-produce",
-  Pantry: "badge-pantry",
-  Spice: "badge-spice",
-};
 
 function IngredientBadge({ ingredient }: { ingredient: Ingredient }) {
   return (
@@ -48,6 +40,7 @@ export function RecipesTable({ recipes, ingredients, onDelete, error }: Props) {
     <div className="space-y-3">
       {error && (
         <div
+          role="alert"
           className="rounded-md bg-background px-4 py-3 text-[color:var(--color-destructive)]"
           style={{
             backgroundColor: "var(--badge-meat-bg)",
