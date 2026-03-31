@@ -12,18 +12,19 @@ const links = [
 
 export function Nav() {
   const pathname = usePathname();
-  const [dark, setDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return localStorage.getItem("theme") === "dark";
-  });
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-  }, [dark]);
+    const stored = localStorage.getItem("theme") === "dark";
+    document.documentElement.classList.toggle("dark", stored);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDark(stored);
+  }, []);
 
   function toggleTheme() {
     const next = !dark;
     setDark(next);
+    document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("theme", next ? "dark" : "light");
   }
 
@@ -58,6 +59,7 @@ export function Nav() {
           onClick={toggleTheme}
           aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
           className="ml-auto cursor-pointer rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          suppressHydrationWarning
         >
           {dark ? "☀️" : "🌙"}
         </button>
