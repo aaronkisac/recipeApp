@@ -10,7 +10,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "RecipeApp",
+  title: "RecipeApp — Weaver Labs",
   description: "Manage your recipes and ingredients",
 };
 
