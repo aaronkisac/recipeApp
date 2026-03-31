@@ -6,7 +6,7 @@ A recipe and ingredient management app built as part of the Weaver Labs Senior F
 
 > **https://front-end-test-4hvl.vercel.app**
 >
-> 📖 **Storybook:** https://front-end-test-storybook.vercel.app
+> 📖 **Storybook:** https://storybook-static-one-kappa.vercel.app
 
 ---
 
