@@ -1,6 +1,6 @@
-# Weaver Labs — Front-End Technical Test
+# Recipe App — Front-End Technical Test
 
-A recipe and ingredient management app built as part of the Weaver Labs Senior Front-End Developer technical assessment.
+A recipe and ingredient management app built as part of the Front-End Developer technical assessment.
 
 ## Live Demo
 
